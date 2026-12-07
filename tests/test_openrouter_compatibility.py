@@ -24,6 +24,8 @@ from eval_lib.judge import CoachJudge, build_system_one_model
 from eval_lib.judges_custom import build_escalation_jev
 from scripts.openrouter_probe import Ledger, ProbeStopped, transport
 
+pytestmark = [pytest.mark.unit, pytest.mark.openrouter]
+
 
 def metric(judge, **kwargs):
     return GEval(name="Contract", evaluation_steps=["Score from 0 to 10."],

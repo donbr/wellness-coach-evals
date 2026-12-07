@@ -9,12 +9,26 @@ import sys
 from dotenv import load_dotenv
 
 
+_TRACING_INITIALIZED = False
+
+
 def configure_deepeval_env() -> None:
-    """Load `.env` and set DeepEval telemetry/timeout/results defaults before import."""
+    """Load `.env` and `.env.local`, set DeepEval defaults, and init Confident tracing."""
+    global _TRACING_INITIALIZED
     load_dotenv()
+    load_dotenv(".env.local", override=True)
     os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
     os.environ.setdefault("DEEPEVAL_PER_TASK_TIMEOUT_SECONDS_OVERRIDE", "300")
     os.environ.setdefault("DEEPEVAL_RESULTS_FOLDER", "reports/raw")
+    allow_tracing = (
+        not os.environ.get("PYTEST_CURRENT_TEST")
+        or os.environ.get("CONFIDENT_TRACE_IN_PYTEST", "").strip() == "1"
+    )
+    if not _TRACING_INITIALIZED and allow_tracing and os.environ.get("CONFIDENT_API_KEY"):
+        import confident_trace as ct
+
+        ct.init()
+        _TRACING_INITIALIZED = True
 
 
 def _provider_for(model_spec: str) -> str:

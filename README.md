@@ -20,7 +20,29 @@ cp .env.example .env   # uncomment ONE provider block (OpenAI, Gemini/Vertex AI,
 
 > **One `.env` for all examples:** Pick **one** provider block in `.env` — OpenAI, Google Gemini/Vertex AI, or OpenRouter `:free` — and run `examples/01..05` directly. DeepEval native env vars (like `USE_GEMINI_MODEL=YES` + `GEMINI_MODEL_NAME`) are also supported.
 
-### Run in Order (Free → Full)
+### Models Investigated
+
+| Provider | Agent (`AGENT_MODEL`) | Judge (`JUDGE_MODEL`) | Embeddings (`EMBED_MODEL`) | Notes |
+| --- | --- | --- | --- | --- |
+| **OpenAI** *(default)* | `openai:gpt-5.6-sol` | `openai:gpt-5-mini` | `openai:text-embedding-3-small` | Original curriculum baseline defaults. |
+| **Google Gemini (Vertex AI)** | `google_genai:gemini-4-hydrogen` | `google_genai:gemini-4-neon` | `google_genai:gemini-embedding-2` | Live-verified via Vertex AI ADC ([gemini-gcp.json](config/models/gemini-gcp.json)); `gemini-4-hydrogen` + `gemini-embedding-2` also verified with Confident AI tracing. |
+| **OpenRouter (`:free`)** | `openrouter:nvidia/nemotron-3.5-lightning:free` | `openrouter:nvidia/nemotron-3.5-lightning:free` | `openrouter:nvidia/nemotron-3.5-embed-1b:free` | Zero-cost `:free` tier ([openrouter-free.json](config/models/openrouter-free.json)); see [OpenRouter Assessment](docs/gemini-deep-research/OpenRouter%20Free%20Models%20DeepEval%20Assessment.md) for trade-offs and `nvidia/nemotron-3-ultra-550b-a55b:free` notes. |
+| **Decision / System One** *(Example 04 Jev)* | — | `TypeSafeModel` (`TYPESAFE_API_KEY`) or `OpenAIDecisionModel` | — | Separate typed decision backend for `JevEval` / `ConversationalJevEval`; not interchangeable with chat judges. |
+
+### Run Tests
+
+```bash
+# Run all offline unit tests (no network, no Confident AI traces)
+uv run pytest -m unit -v
+
+# Filter by domain or provider (combinable with unit/integration/e2e)
+uv run pytest -m "unit and safety" -v       # Deterministic red-flag CI gate
+uv run pytest -m "unit and gemini" -v       # Offline Vertex AI contract checks
+uv run pytest -m "unit and openrouter" -v   # Offline OpenRouter contract checks
+uv run pytest -m "not integration" -v       # Fast local development
+```
+
+### Run Examples in Order (Free → Full)
 
 1. **Deterministic CI Safety Gate (free, ~1s):**
    ```bash

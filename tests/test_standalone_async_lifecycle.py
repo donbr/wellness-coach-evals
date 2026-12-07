@@ -14,9 +14,13 @@ from test_async_lifecycle import Judge, Metric
 
 # Opt in when validating the related course repository alongside this project.
 STANDALONE_SCRIPT = os.environ.get("STANDALONE_EVAL_SCRIPT")
-pytestmark = pytest.mark.skipif(
-    not STANDALONE_SCRIPT, reason="Set STANDALONE_EVAL_SCRIPT to validate the standalone suite"
-)
+pytestmark = [
+    pytest.mark.unit,
+    pytest.mark.lifecycle,
+    pytest.mark.skipif(
+        not STANDALONE_SCRIPT, reason="Set STANDALONE_EVAL_SCRIPT to validate the standalone suite"
+    ),
+]
 
 
 @pytest.mark.parametrize('sync', [False, True])

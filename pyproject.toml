@@ -6,6 +6,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"
 dependencies = [
+    "confident-trace>=0.1.16",
     "deepeval>=4.3.4",
     "google-genai>=3.7.0",
     "langchain>=1.5.0",
@@ -30,3 +31,12 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "unit: offline unit/contract tests (no network, no Confident AI traces)",
+    "integration: live provider tests (requires credentials and network)",
+    "e2e: end-to-end agent and tracing tests",
+    "safety: deterministic red-flag escalation CI safety gate",
+    "lifecycle: async event-loop and client-cleanup regression tests",
+    "openrouter: OpenRouter provider compatibility and harness tests",
+    "gemini: Google Gemini / Vertex AI provider tests",
+]

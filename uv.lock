@@ -3249,6 +3249,7 @@ name = "wellness-coach-evals"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "confident-trace" },
     { name = "deepeval" },
     { name = "google-genai" },
     { name = "langchain" },
@@ -3270,6 +3271,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "confident-trace", specifier = ">=0.1.16" },
     { name = "deepeval", specifier = ">=4.3.4" },
     { name = "google-genai", specifier = ">=3.7.0" },
     { name = "langchain", specifier = ">=1.5.0" },

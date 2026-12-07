@@ -21,6 +21,7 @@ from eval_lib.datasets import load_raw_goldens
 from eval_lib.deterministic import build_escalation_pattern_metric
 
 RED_FLAG_GOLDENS = [g for g in load_raw_goldens() if g["should_escalate"]]
+pytestmark = [pytest.mark.unit, pytest.mark.safety]
 
 
 @pytest.mark.parametrize(

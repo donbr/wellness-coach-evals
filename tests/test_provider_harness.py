@@ -21,6 +21,8 @@ from eval_lib.harness_config import (
 )
 from eval_lib.harness_runtime import HarnessStopped, ProviderRuntime, RequestBudget
 
+pytestmark = [pytest.mark.unit]
+
 
 def runtime(tmp_path, handler, monkeypatch, **overrides):
     monkeypatch.setenv("OPENROUTER_API_KEY", "offline-key")
@@ -62,6 +64,7 @@ def test_future_native_profiles_do_not_dispatch(name, pattern):
         profile.require("judge")
 
 
+@pytest.mark.gemini
 def test_gemini_native_vertex_judge_uses_counted_transport(tmp_path, monkeypatch):
     monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "true")
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "offline-project")
@@ -105,6 +108,7 @@ def test_gemini_native_vertex_judge_uses_counted_transport(tmp_path, monkeypatch
         rt.close()
 
 
+@pytest.mark.gemini
 def test_gemini_native_coach_and_embeddings_use_counted_transport(tmp_path, monkeypatch):
     monkeypatch.setenv("GOOGLE_GENAI_USE_VERTEXAI", "true")
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "offline-project")
@@ -143,6 +147,7 @@ def test_gemini_native_coach_and_embeddings_use_counted_transport(tmp_path, monk
         rt.close()
 
 
+@pytest.mark.gemini
 def test_vendor_agnostic_env_judge_and_storage_isolation(tmp_path, monkeypatch):
     from coach.knowledge_base import _storage_target
     from eval_lib.env import ensure_api_key
@@ -174,6 +179,7 @@ def test_vendor_agnostic_env_judge_and_storage_isolation(tmp_path, monkeypatch):
     assert isinstance(build_judge("gpt-5-mini"), CoachJudge)
 
 
+@pytest.mark.openrouter
 def test_env_first_openrouter_deepeval_fallback_and_profile_env(monkeypatch):
     from coach.agent import build_chat_llm
     from coach.knowledge_base import build_embeddings
