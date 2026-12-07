@@ -1,0 +1,9 @@
+{
+  "name": "openrouter-free-nemotron",
+  "free_only": true,
+  "roles": {
+    "judge": {"adapter": "openai_compatible", "provider": "openrouter", "model": "nvidia/nemotron-3.5-lightning:free", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "generation": {}},
+    "coach": {"adapter": "openai_compatible", "provider": "openrouter", "model": "nvidia/nemotron-3.5-lightning:free", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "generation": {}},
+    "embedding": {"adapter": "openai_compatible", "provider": "openrouter", "model": "nvidia/nemotron-3.5-embed-1b:free", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "generation": {}}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "anthropic-native-adapter-future-work",
+  "free_only": false,
+  "roles": {
+    "judge": {"adapter": "anthropic_native", "provider": "anthropic", "model": null, "base_url": "https://api.anthropic.com", "api_key_env": "ANTHROPIC_API_KEY", "generation": {}}
+  }
+}

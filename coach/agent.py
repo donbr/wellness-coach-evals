@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass
 from typing import Annotated, Any, Callable, Literal, TypedDict
 
+from langchain.chat_models import init_chat_model
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
-from langchain_openai import ChatOpenAI
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
@@ -16,6 +16,40 @@ from langgraph.prebuilt import ToolNode
 from coach.tools import build_coach_tools
 
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "gpt-5.6-sol")
+
+
+def build_chat_llm(
+    model_name: str = AGENT_MODEL,
+    *,
+    temperature: float = 0,
+    timeout: int = 60,
+    max_retries: int = 5,
+) -> Any:
+    """Create a chat model from a `provider:model` spec (bare names default to OpenAI)."""
+    provider, _, model = model_name.partition(":")
+    if not model:
+        provider, model = "openai", model_name
+    if provider == "openrouter":
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            model=model,
+            api_key=os.environ.get("OPENROUTER_API_KEY"),
+            base_url="https://openrouter.ai/api/v1",
+            temperature=temperature,
+            timeout=timeout,
+            max_retries=max_retries,
+            use_responses_api=False,
+        )
+    kwargs: dict[str, Any] = {
+        "model_provider": provider,
+        "temperature": temperature,
+        "timeout": timeout,
+        "max_retries": max_retries,
+    }
+    if provider == "openai":
+        kwargs["use_responses_api"] = True
+    return init_chat_model(model, **kwargs)
 
 COACH_PROMPT = (
     "You are a supportive wellness assistant with a health & wellness knowledge base.\n"
@@ -76,16 +110,12 @@ def extract_retrieved_contexts(messages: list[BaseMessage]) -> list[str]:
 def build_coach_trace(
     retriever: Any,
     model_name: str = AGENT_MODEL,
+    *,
+    llm: Any = None,
 ) -> Callable[[str], CoachTrace]:
     """Build the LangGraph wellness coach and return a `coach_trace(question)` runner."""
     coach_tools = build_coach_tools(retriever)
-    coach_llm = ChatOpenAI(
-        model=model_name,
-        temperature=0,
-        use_responses_api=True,
-        timeout=60,
-        max_retries=5,
-    ).bind_tools(coach_tools)
+    coach_llm = (llm if llm is not None else build_chat_llm(model_name)).bind_tools(coach_tools)
 
     def coach_node(state: AgentState) -> dict[str, list[BaseMessage]]:
         return {

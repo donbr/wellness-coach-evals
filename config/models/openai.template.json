@@ -1,0 +1,9 @@
+{
+  "name": "openai-select-models-before-live-use",
+  "free_only": false,
+  "roles": {
+    "judge": {"adapter": "openai_compatible", "provider": "openai", "model": null, "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY", "generation": {}},
+    "coach": {"adapter": "openai_compatible", "provider": "openai", "model": null, "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY", "generation": {}},
+    "embedding": {"adapter": "openai_compatible", "provider": "openai", "model": null, "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY", "generation": {}}
+  }
+}

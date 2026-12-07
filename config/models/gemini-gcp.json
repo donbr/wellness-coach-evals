@@ -1,0 +1,30 @@
+{
+  "name": "gemini-gcp-vertex-native",
+  "free_only": false,
+  "roles": {
+    "judge": {
+      "adapter": "gemini_native",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "base_url": "https://aiplatform.googleapis.com",
+      "api_key_env": null,
+      "generation": {}
+    },
+    "coach": {
+      "adapter": "gemini_native",
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "base_url": "https://aiplatform.googleapis.com",
+      "api_key_env": null,
+      "generation": {}
+    },
+    "embedding": {
+      "adapter": "gemini_native",
+      "provider": "google",
+      "model": "gemini-embedding-2",
+      "base_url": "https://aiplatform.googleapis.com",
+      "api_key_env": null,
+      "generation": {}
+    }
+  }
+}

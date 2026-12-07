@@ -9,6 +9,10 @@ build/
 
 # Environment & secrets
 .env
+.env.local
+
+# Editor
+.vscode/
 
 # Local vector store & DeepEval runtime artifacts
 qdrant_storage/

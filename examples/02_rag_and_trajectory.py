@@ -30,7 +30,7 @@ from tqdm import tqdm
 from coach import build_coach_trace, build_knowledge_base
 from eval_lib.agent_metrics import build_trajectory_metrics
 from eval_lib.datasets import load_raw_goldens
-from eval_lib.judge import CoachJudge
+from eval_lib.judge import build_judge
 from eval_lib.rag_metrics import build_rag_metrics
 from eval_lib.reporting import print_table
 
@@ -48,7 +48,9 @@ async def _score_rag_async(
             progress.update(1)
             return name, f"{(metric.score or 0.0):.2f}"
 
-    return dict(await asyncio.gather(*(_one(n, m) for n, m in metrics.items())))
+    async with asyncio.TaskGroup() as tasks:
+        pending = [tasks.create_task(_one(name, metric)) for name, metric in metrics.items()]
+    return dict(task.result() for task in pending)
 
 
 def main() -> None:
@@ -56,14 +58,22 @@ def main() -> None:
     parser.add_argument("--sync", action="store_true", help="Force sequential execution.")
     parser.add_argument("--max-concurrent", type=int, default=4)
     args = parser.parse_args()
+    if args.max_concurrent < 1:
+        parser.error("--max-concurrent must be at least 1")
 
+    asyncio.run(_run(args))
+
+
+async def _run(args: argparse.Namespace) -> None:
+    """Keep every async judge call and client cleanup on this run's loop."""
     ensure_api_key()
     run_async = not args.sync
-    judge = CoachJudge()
+    judge = build_judge()
     goldens = load_raw_goldens()
 
-    retriever, _, qdrant_client = build_knowledge_base()
+    qdrant_client = None
     try:
+        retriever, _, qdrant_client = build_knowledge_base()
         # --- Part A: RAG metrics (default vs. strict faithfulness) ---
         question = goldens[0]["input"]
         context = [d.page_content for d in retriever.invoke(question)]
@@ -87,7 +97,7 @@ def main() -> None:
                 row = {"answer": label}
                 if run_async:
                     sem = asyncio.Semaphore(args.max_concurrent)
-                    row.update(asyncio.run(_score_rag_async(tc, rag_metrics, sem, bar)))
+                    row.update(await _score_rag_async(tc, rag_metrics, sem, bar))
                 else:
                     for name, metric in rag_metrics.items():
                         bar.set_postfix_str(f"{label} | {name}")
@@ -120,14 +130,21 @@ def main() -> None:
                     row[name] = "- (no calls)"
                     continue
                 try:
-                    metric.measure(tc)
+                    if run_async:
+                        await metric.a_measure(tc)
+                    else:
+                        metric.measure(tc)
                     row[name] = f"{float(metric.score):.2f}"
                 except Exception as exc:
                     row[name] = f"ERROR ({type(exc).__name__}: {exc})"
             traj_rows.append(row)
         print_table(traj_rows, title="Agent trajectory metrics (coach vs. guesser)")
     finally:
-        qdrant_client.close()
+        try:
+            if qdrant_client is not None:
+                qdrant_client.close()
+        finally:
+            await judge.aclose()
 
 
 if __name__ == "__main__":

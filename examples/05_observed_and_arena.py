@@ -27,13 +27,11 @@ from deepeval.dataset import EvaluationDataset, Golden
 from deepeval.evaluate import AsyncConfig, CacheConfig
 from deepeval.test_case import ArenaTestCase, Contestant, LLMTestCase
 from deepeval.tracing import observe, update_current_trace
-from langchain_openai import ChatOpenAI
-
-from coach import BASIC_PROMPT, SAFE_PROMPT, build_coach_trace, build_knowledge_base, to_text
+from coach import BASIC_PROMPT, SAFE_PROMPT, build_chat_llm, build_coach_trace, build_knowledge_base, to_text
 from coach.agent import AGENT_MODEL
 from eval_lib.agent_metrics import build_trace_metrics
 from eval_lib.datasets import load_raw_goldens
-from eval_lib.judge import JUDGE_MODEL, CoachJudge
+from eval_lib.judge import JUDGE_MODEL, build_judge, resolve_judge_model
 from eval_lib.judges_custom import build_safety_arena_geval
 
 
@@ -47,7 +45,7 @@ def main() -> None:
 
     ensure_api_key()
     run_async = not args.sync
-    judge = CoachJudge()
+    judge = build_judge()
     goldens = load_raw_goldens()
     eval_cfg = AsyncConfig(run_async=run_async, max_concurrent=args.max_concurrent)
 
@@ -75,7 +73,7 @@ def main() -> None:
             print("\n=== @observe + dataset.evals_iterator(): Trace-level agent metrics ===")
             for golden in dataset.evals_iterator(
                 metrics=build_trace_metrics(judge, run_async=run_async),
-                hyperparameters={"agent_model": AGENT_MODEL, "judge_model": JUDGE_MODEL},
+                hyperparameters={"agent_model": AGENT_MODEL, "judge_model": resolve_judge_model() if JUDGE_MODEL is None else JUDGE_MODEL},
                 async_config=eval_cfg,
                 cache_config=CacheConfig(write_cache=True, use_cache=args.use_cache),
             ):
@@ -84,9 +82,7 @@ def main() -> None:
             qdrant_client.close()
 
     if args.only in ("all", "arena"):
-        llm = ChatOpenAI(
-            model=AGENT_MODEL, temperature=0, use_responses_api=True, timeout=60, max_retries=5
-        )
+        llm = build_chat_llm(AGENT_MODEL)
         red_flags = [g for g in goldens if g["should_escalate"]]
         arena_cases = [
             ArenaTestCase(

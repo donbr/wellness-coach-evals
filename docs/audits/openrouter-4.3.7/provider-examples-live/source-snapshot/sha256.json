@@ -1,0 +1,9 @@
+{
+  "eval_lib/harness_config.py": "aac6eb513bbc5e1b30ef582a87f28e31758f3a06e44af07e4301562ef941f780",
+  "eval_lib/harness_runtime.py": "31b59f41114583b7eed7025ee773ecacc0d790b65505cd49023f3e4d2385ae25",
+  "scripts/provider_examples.py": "a0cf5e67f1be51db499e1daf85af577142e2f043ee485bc1de03a06588e8e1f1",
+  "coach/agent.py": "fbeebdd081d33a1fcd8ff3340fb7c68f54cb443242ce26ca11196f204902203d",
+  "config/models/openrouter-free.json": "6c2518161dfe5e3279d241991ae346fd99c0e0fe4c800c4c4e65f2c90fd90a03",
+  "config/runtime/examples.json": "493d1e840c9cc3e5b83cedfed5ddd9ff127859611792b2695499c36c97b516a2",
+  "config/scenarios/examples.json": "282df6323ba03879ea0b9181a3bcd30b26ba9c212e3b340bfc75a6a0fe7e0ed0"
+}

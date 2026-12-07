@@ -1,0 +1,101 @@
+{
+  "review_date": "2026-12-05",
+  "requests": 40,
+  "results": [
+    {
+      "example": "01",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted",
+      "by_role": {
+        "judge": 8
+      },
+      "response_seconds_sum": 99.66176782397088
+    },
+    {
+      "example": "02",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted",
+      "by_role": {
+        "embedding": 5,
+        "judge": 3
+      },
+      "response_seconds_sum": 61.894960593024734
+    },
+    {
+      "example": "03",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted",
+      "by_role": {
+        "judge": 6,
+        "embedding": 2
+      },
+      "response_seconds_sum": 69.5797188890574
+    },
+    {
+      "example": "04",
+      "status": "returned",
+      "requests": 8,
+      "by_role": {
+        "judge": 8
+      },
+      "response_seconds_sum": 72.20083927700762
+    },
+    {
+      "example": "05",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Shared request budget exhausted or prior terminal failure",
+      "by_role": {
+        "embedding": 3,
+        "coach": 2,
+        "judge": 3
+      },
+      "response_seconds_sum": 141.12944817100652
+    }
+  ],
+  "http_statuses": {
+    "200": 40
+  },
+  "by_role": {
+    "judge": 28,
+    "embedding": 10,
+    "coach": 2
+  },
+  "reported_cost_sum": 0,
+  "response_seconds_sum": 444.46673475406715,
+  "embedding_dimensions": [
+    2048
+  ],
+  "models": [
+    "nvidia/nemotron-3.5-embed-1b",
+    "nvidia/nemotron-3.5-lightning:free"
+  ],
+  "dag_results": [
+    {
+      "case": "test_case_0",
+      "score": 1.0,
+      "error": null
+    },
+    {
+      "case": "test_case_1",
+      "score": 1.0,
+      "error": null
+    },
+    {
+      "case": "test_case_2",
+      "score": 0.0,
+      "error": null
+    }
+  ],
+  "not_tested_live": [
+    "standalone counterpart",
+    "Gemini native adapter",
+    "Anthropic native adapter",
+    "full completion of examples 01,02,03,05",
+    "Jev through OpenRouter"
+  ],
+  "ledger_sha256": "37179cfeab6ae2c28914058d0997eaf9af57dfe4e0ace175b9a6a8c9f5eceef7"
+}

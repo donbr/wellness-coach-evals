@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "default_judge_and_coach_model": "nvidia/nemotron-3.5-lightning:free",
+  "explicit_alternative_from_skill": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "embedding_default": "nvidia/nemotron-3.5-embed-1b:free",
+  "selection_source": "/home/donbr/.gemini/config/skills/provider-tier-mechanics/SKILL.md",
+  "skill_sha256": "213fb866744d8d9ab10e866b75b0286d060f6ecd7286c69e77220efa57134cb8",
+  "probe_sha256": "2cf94b57ab6f5d5c0684b290fdbe3933b643565f66aea311a5fe5dee638d87c6",
+  "live_inference_requests": 4,
+  "model_page_checked": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+  "plan_checks": [
+    "judge default",
+    "coach default",
+    "embedding default",
+    "explicit embedding override",
+    "plans run without credentials or ledger creation"
+  ],
+  "vision_candidate": "nvidia/nemotron-3.5-super-vl:free",
+  "vision_probe_implemented": false,
+  "research_source": "OpenRouter Free Models Research.md",
+  "research_sha256": "c95d8f83d47dc0751e40c5491c72ba9a2c9d72f296558b2e649e32fcff546772",
+  "test_source_sha256": "b36f7c3bf64c6272a0de92e03a197a63aa25249eeac15ec4b61156c5f9053b19",
+  "provider_pages_checked": [
+    "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+    "https://openrouter.ai/nvidia/nemotron-3.5-embed-1b:free",
+    "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+    "https://openrouter.ai/docs/guides/community/jev-tutorial"
+  ],
+  "live_inference_source": "User-supplied /tmp/openrouter-native.jsonl; reviewed without dispatching additional requests",
+  "live_summary": "live-native-lightning-summary.json",
+  "model_profile": "config/models/openrouter-free.json",
+  "probe_runtime_profile": "config/runtime/probe.json",
+  "examples_runtime_profile": "config/runtime/examples.json",
+  "provider_example_live_requests": 40,
+  "provider_example_evidence": "provider-examples-live/aggregate.json"
+}

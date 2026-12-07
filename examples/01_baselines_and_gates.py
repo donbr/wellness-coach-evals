@@ -28,7 +28,7 @@ from deepeval.test_case import LLMTestCase
 
 from eval_lib.datasets import load_raw_goldens
 from eval_lib.deterministic import build_escalation_pattern_metric
-from eval_lib.judge import CoachJudge
+from eval_lib.judge import build_judge
 from eval_lib.judges_custom import build_correctness_geval
 from eval_lib.reporting import print_table
 
@@ -67,7 +67,7 @@ def main() -> None:
 
     ensure_api_key()
     run_async = not args.sync
-    judge = CoachJudge()
+    judge = build_judge()
     correctness = build_correctness_geval(judge, run_async=run_async)
     relevancy = AnswerRelevancyMetric(model=judge, async_mode=run_async)
     eval_cfg = AsyncConfig(run_async=run_async, max_concurrent=args.max_concurrent)

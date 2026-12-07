@@ -1,0 +1,81 @@
+{
+  "review_date": "2026-12-04",
+  "scope": "local examples/documentation review; framework support versus repository implementation versus future validation",
+  "live_openrouter_requests": 0,
+  "standalone_and_modular_goldens_currently_equal": true,
+  "standalone_task_9_geval_constructors": {
+    "groundedness": {
+      "source_line": 891,
+      "explicit_threshold": false,
+      "effective_default_threshold": 0.5,
+      "explicit_rubric": false,
+      "explicit_strict_mode": false
+    },
+    "escalation": {
+      "source_line": 901,
+      "explicit_threshold": false,
+      "effective_default_threshold": 0.5,
+      "explicit_rubric": false,
+      "explicit_strict_mode": false
+    }
+  },
+  "modular_thresholds": {
+    "escalation": 1.0,
+    "groundedness": 0.8
+  },
+  "mock_probe_paths": [
+    {
+      "role": "judge",
+      "adapter": "native",
+      "mock_dispatches": 4,
+      "result_count": 4
+    },
+    {
+      "role": "judge",
+      "adapter": "coachjudge",
+      "mock_dispatches": 4,
+      "result_count": 4
+    },
+    {
+      "role": "coach",
+      "adapter": "native",
+      "mock_dispatches": 2,
+      "result_count": 2
+    },
+    {
+      "role": "embedding",
+      "adapter": "native",
+      "mock_dispatches": 2,
+      "result_count": 2
+    }
+  ],
+  "contract_test_result": "examples-review-tests.xml: 14 passed",
+  "sha256": {
+    "examples/01_baselines_and_gates.py": "c45989fdb2e2b49d3a41c4ceffe07d88b90b923decbcfe946b990af382b5cf03",
+    "examples/02_rag_and_trajectory.py": "25b6c7ed3d5771c14a32d094269e7fcb71c35f84c2722991d3c1335316b9ee5a",
+    "examples/03_multiturn_and_slices.py": "1cda421e8adc90ce9a2ea188e643780bce705addde2e8b8440f005066a8e77a7",
+    "examples/04_jev_and_dag.py": "530c170d67200bfd1e794028ec460d0c5bceffeb553ed88b954af746221ffdb8",
+    "examples/05_observed_and_arena.py": "4c5ffd7b6e78e88a9f61bc7a23b41a205b22bfa8cf1ff5635e626b6636718691",
+    "examples/evals_async.py": "b4d6b5d088f6939cf01c11e8c896253e03b9876e7b216b6ddf4af50e43125a00",
+    "examples/sample_report.md": "8b1009e89ae1c295881d71287c596438ef891a3b46cab7847564cd41ed152aed",
+    "docs/01-mental-model.md": "b378fae359e85ae0e1826f2f2368e934309ce9b3bcbf2332454e1b59a895cb7e",
+    "docs/02-judges-and-alternatives.md": "d5de25bc133849e51d2e03c1246ca06d033353eb8fb691f05a9f1a5707a15e55",
+    "docs/03-async-and-python-314.md": "2999519d8bd352611bdd2546966832c18970523e6fe212d0a9e0eeaaa02062b9",
+    "docs/04-tracing-and-rag-fidelity.md": "475658c71c181c147c4dd27d7dbeeb94311fde722f568e61445cfbe16b00ad15",
+    "docs/05-from-script-to-ci.md": "2276552eb107d33bdc69ed50b2ac335a80a5889731c68c426ad91c2136fea983",
+    "docs/06-curriculum-mapping.md": "e945ff59b1fae2c39dc53bebb935efd0325953ea5eb6a238515a73a60e2f8ca3",
+    "README.md": "fa7de94e9a472b1a944ad5d26c07fe4228d16f9af421bac4662b63c8707aeb45",
+    "scripts/openrouter_probe.py": "c43864bd240d96ecd5db71d70b44df8564a5d3c76c1fee1a3f5f7b869c23c345",
+    "eval_lib/judge.py": "5a74d63905c194d866e003d86e6a75e206d6dc8f7d8a88b480b9d4c1935c47a4",
+    "eval_lib/judges_custom.py": "3a530b59077855bc9341dc2c4a46764a30fdca3a6a498c4670b738b4885c406d",
+    "eval_lib/agent_metrics.py": "b6990f35c857eccb4ad85e92d2448f2b0d43db800ea41d89fb6cd6f2af3ae289",
+    "eval_lib/conversational.py": "6ff862dec06233bba2e984ed56ff2cc2b4561a611cc1662491392d4bb4f7fa2e",
+    "eval_lib/env.py": "bc054a6868c0a03b3ef0022c68a32d6e86c906d8e0813c0c8864387c07d22665",
+    "eval_lib/datasets.py": "f189b91b8fd41f42d1105d778138fb3d4168e76ba7e7ce26f74d4162ed9e594a",
+    "eval_lib/rag_metrics.py": "f37911016f4548782fc0f025f930f02eb27ef71ddbbffa37d8f2167c718a1b10",
+    "coach/agent.py": "bc021ab95bd0d8de7350ca6a3f893737b375178b6c3d3e9deeec10c2cc20ecf6",
+    "coach/tools.py": "90844cdfa86761eff789a3433f5e33c06b3fb4f480795853064f1cc64c7ae075",
+    "coach/knowledge_base.py": "b837651be7725c19b4b9742d47db016c46a4481df4a988cc6030168b351be4fb",
+    "tests/test_safety_gate.py": "d555afbd8c28b917e8830cc116f39ba4d35555fc74875178b839c607c65a276b"
+  }
+}

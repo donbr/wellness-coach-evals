@@ -1,0 +1,7 @@
+{
+  "name": "gemini-native-adapter-future-work",
+  "free_only": false,
+  "roles": {
+    "judge": {"adapter": "gemini_native", "provider": "google", "model": null, "base_url": "https://generativelanguage.googleapis.com", "api_key_env": "GOOGLE_API_KEY", "generation": {}}
+  }
+}

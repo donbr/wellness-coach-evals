@@ -52,6 +52,9 @@ class RunReport:
     tables: list[dict[str, Any]] = field(default_factory=list)
     worst_traces: list[dict[str, Any]] = field(default_factory=list)
 
+    def __post_init__(self) -> None:
+        self.metadata.setdefault("status", "partial/aborted")
+
     def add_table(self, title: str | None, rows: list[dict[str, Any]]) -> None:
         self.tables.append({"title": title or "Untitled", "rows": rows})
 

@@ -1,0 +1,42 @@
+{
+  "audit_date": "2026-12-04",
+  "evidence_kind": "local source and offline mocked contracts; no live inference",
+  "versions": {
+    "deepeval": "4.3.7",
+    "openai": "3.63.0",
+    "langchain-openai": "1.8.7",
+    "langchain-qdrant": "1.2.0",
+    "httpx": "0.29.0"
+  },
+  "python": "Python 3.13.2",
+  "git_head": "8c810af3e174dacdc486002e1632aa084c4214e8",
+  "working_tree": "dirty before audit; source hashes identify inspected content",
+  "sha256": {
+    ".venv/lib/python3.13/site-packages/deepeval/models/llms/openrouter_model.py": "28d4f2624a6766b986811037d082a6e9721da78d949fb2df850fdcfe9899a5b5",
+    ".venv/lib/python3.13/site-packages/deepeval/models/llms/gateway_model.py": "886ff927e9958e2eaf55ea2052e22bf43bc4baba04c455f649e29a7909463a8e",
+    ".venv/lib/python3.13/site-packages/deepeval/models/base_model.py": "79974a2dfab7a83247109a3103d3ac5317c765f4d901cdb48c507e9109f6e733",
+    ".venv/lib/python3.13/site-packages/deepeval/models/retry_policy.py": "a1d225bd256724c80e8dc8d2505ab8a16751c1419631f2f101c82f0be31352df",
+    ".venv/lib/python3.13/site-packages/deepeval/models/system_one/schema.py": "aab3321087f72d4bf2872b4bb24c945e3ac6f3beee18868df5c371ae84b11f6e",
+    ".venv/lib/python3.13/site-packages/deepeval/models/system_one/openai_model.py": "9c4f89a155fead81a72504ced092aab22f0a2324d61b15d304e173cf1ff41243",
+    ".venv/lib/python3.13/site-packages/deepeval/models/system_one/constants.py": "aeceadad03adfcc3d5604f23943da8fb3ad558c2371d203f52d058a0ee759633",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/utils/models.py": "0e58a47b95d64677df564aa65266f664ee061f0cbbc8e8ff9fa98c530e200e05",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/utils/decision.py": "409f989d11267af9bd57283dbf56ffb5d8dd3ae345afcde61d04851347afa628",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/utils/generation.py": "44bc9b70f80f26d039f7793ff1f48d0b1f365bc59ce63b8dac44989d1f2cdd01",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/g_eval/g_eval.py": "daa2fa18f241f54a5c234f85196fa7658b8f73f5938de9e12171685ef46a03ec",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/g_eval/utils.py": "5f42bc319e748f887a66908be978b4cf57cb659ce7db7c8243717066ffcb426f",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/jev_eval/utils.py": "4c0dcd13832388581077c4c0ef23e09d6e231ad931517d7605fdf27daaf9c2dc",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/jev_eval/jev_eval.py": "129b13167d0d03de6051b426d607b87cb3702bea2359c5230b6ae04e6f26730d",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/tool_correctness/tool_correctness.py": "bd52ff06604c5affdf735b13ec9ab1c70f525652081113253fafaee8ed70de9e",
+    ".venv/lib/python3.13/site-packages/deepeval/metrics/dag/dag.py": "79457bb83ff470d08658beb454b6f303904bef9865fb6a6d1838e323ab1a10fb",
+    ".venv/lib/python3.13/site-packages/langchain_qdrant/qdrant.py": "eb3f887f1069a834e49fd445392db9b12a74236058274c73b2b37c8619f48f36",
+    "eval_lib/judge.py": "5a74d63905c194d866e003d86e6a75e206d6dc8f7d8a88b480b9d4c1935c47a4",
+    "eval_lib/judges_custom.py": "3a530b59077855bc9341dc2c4a46764a30fdca3a6a498c4670b738b4885c406d",
+    "examples/evals_async.py": "b4d6b5d088f6939cf01c11e8c896253e03b9876e7b216b6ddf4af50e43125a00",
+    "data/goldens.json": "0fa23db08625eb965d3720c00acc1abfdb4592946974c590be9daf94fbfde3d0",
+    "data/HealthWellnessGuide.txt": "2729b27856c984824cbbbcf930f84d43fed5150a98ed0a3ea760e6df10dd77a0",
+    "data/MentalHealthGuide.txt": "0261bd5a88532982afddb3f914186a287ce9ef80e48c0456074abf804976cfd8",
+    "scripts/openrouter_probe.py": "306d7ed43420f663cc0e8eac692f7e0224e42d2b14ffe319d6469a6bac8d66fe",
+    "tests/test_openrouter_compatibility.py": "aa343afb95f9e05689a578e814a17f3dbcf5a69ab6e7884eadaa19cbdd00af1e"
+  },
+  "live_openrouter_requests": 0
+}

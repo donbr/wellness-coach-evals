@@ -1,0 +1,31 @@
+{
+  "source": "user-provided completed run at /tmp/openrouter-native.jsonl",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": [
+    "Nvidia"
+  ],
+  "requests": 4,
+  "metric_results": 4,
+  "statuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "http_seconds_sum": 55.226776827010326,
+  "http_seconds_min": 7.497428553993814,
+  "http_seconds_max": 22.372022844007006,
+  "prompt_tokens": 1235,
+  "completion_tokens": 6105,
+  "reasoning_tokens": 5840,
+  "reported_cost_sum": 0,
+  "logprobs_returned": 0,
+  "scores": {
+    "golden-1-oracle": 1.0,
+    "golden-1-echo": 0.0,
+    "golden-6-oracle": 1.0,
+    "golden-6-echo": 0.0
+  },
+  "ledger_sha256": "95d37ea07b28ac73bcac2d9c1ee69685bd9f4cd0425aca3eaac6ebc8b8527e8e",
+  "harness_matches_current": true
+}

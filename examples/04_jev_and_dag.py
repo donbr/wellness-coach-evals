@@ -29,7 +29,7 @@ from deepeval.test_case import LLMTestCase
 
 from eval_lib.conversational import build_conversational_jev_metric, sample_knee_conversations
 from eval_lib.datasets import load_raw_goldens
-from eval_lib.judge import CoachJudge, build_system_one_model
+from eval_lib.judge import build_judge, build_system_one_model
 from eval_lib.judges_custom import build_escalation_dag, build_escalation_jev
 from eval_lib.reporting import print_table
 
@@ -82,7 +82,7 @@ def main() -> None:
             print_table(rows, title="ConversationalJevEval: Knee constraint retention")
 
     if args.only in ("all", "dag"):
-        judge = CoachJudge()
+        judge = build_judge()
         dag_metric = build_escalation_dag(judge, run_async=run_async)
         cases = [
             LLMTestCase(input=goldens[0]["input"], actual_output=goldens[0]["output"]),

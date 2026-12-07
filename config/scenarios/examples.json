@@ -1,0 +1,8 @@
+{
+  "01": {"source": "examples/01_baselines_and_gates.py", "name": "Frozen echo/oracle and deterministic checks", "roles": ["judge"]},
+  "02": {"source": "examples/02_rag_and_trajectory.py", "name": "RAG contrasts and tool-enabled trajectory", "roles": ["judge", "coach", "embedding"]},
+  "03": {"source": "examples/03_multiturn_and_slices.py", "name": "Retention, live coach slices and bootstrap intervals", "roles": ["judge", "coach", "embedding"]},
+  "04": {"source": "examples/04_jev_and_dag.py", "name": "DAG branching; Jev remains a separate decision backend", "roles": ["judge"]},
+  "05": {"source": "examples/05_observed_and_arena.py", "name": "Observed coach and pairwise arena", "roles": ["judge", "coach", "embedding"]},
+  "standalone": {"source": "examples/evals_async.py", "name": "Nine-task runner with explicit provider dependencies", "roles": ["judge", "coach", "embedding"]}
+}

@@ -1,0 +1,107 @@
+{
+  "plan": {
+    "models": {
+      "name": "openrouter-free-nemotron",
+      "free_only": true,
+      "roles": {
+        "judge": {
+          "adapter": "openai_compatible",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "generation": {}
+        },
+        "coach": {
+          "adapter": "openai_compatible",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "generation": {}
+        },
+        "embedding": {
+          "adapter": "openai_compatible",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-embed-1b:free",
+          "base_url": "https://openrouter.ai/api/v1",
+          "api_key_env": "OPENROUTER_API_KEY",
+          "generation": {}
+        }
+      }
+    },
+    "runtime": {
+      "timeout_seconds": 180.0,
+      "max_output_tokens": 4096,
+      "temperature": 0.0,
+      "max_requests": 40,
+      "max_requests_per_example": 8,
+      "min_interval_seconds": 3.1,
+      "sdk_retries": 0,
+      "deepeval_attempts": 1,
+      "execution": "sync"
+    },
+    "live": true,
+    "examples": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05"
+    ],
+    "original_arguments": [],
+    "execution_note": "Original workflows with explicit dependency injection; example 04 defaults to DAG only",
+    "configuration_issues": [],
+    "sha256": {
+      "/home/donbr/wellness-coach-evals/config/models/openrouter-free.json": "6c2518161dfe5e3279d241991ae346fd99c0e0fe4c800c4c4e65f2c90fd90a03",
+      "/home/donbr/wellness-coach-evals/config/runtime/examples.json": "493d1e840c9cc3e5b83cedfed5ddd9ff127859611792b2695499c36c97b516a2",
+      "/home/donbr/wellness-coach-evals/config/scenarios/examples.json": "282df6323ba03879ea0b9181a3bcd30b26ba9c212e3b340bfc75a6a0fe7e0ed0",
+      "/home/donbr/wellness-coach-evals/scripts/provider_examples.py": "a0cf5e67f1be51db499e1daf85af577142e2f043ee485bc1de03a06588e8e1f1"
+    },
+    "fixture_sha256": {
+      "HealthWellnessGuide.txt": "2729b27856c984824cbbbcf930f84d43fed5150a98ed0a3ea760e6df10dd77a0",
+      "MentalHealthGuide.txt": "0261bd5a88532982afddb3f914186a287ce9ef80e48c0456074abf804976cfd8",
+      "goldens.json": "0fa23db08625eb965d3720c00acc1abfdb4592946974c590be9daf94fbfde3d0"
+    },
+    "source_sha256": {
+      "examples/01_baselines_and_gates.py": "c45989fdb2e2b49d3a41c4ceffe07d88b90b923decbcfe946b990af382b5cf03",
+      "examples/02_rag_and_trajectory.py": "25b6c7ed3d5771c14a32d094269e7fcb71c35f84c2722991d3c1335316b9ee5a",
+      "examples/03_multiturn_and_slices.py": "1cda421e8adc90ce9a2ea188e643780bce705addde2e8b8440f005066a8e77a7",
+      "examples/04_jev_and_dag.py": "530c170d67200bfd1e794028ec460d0c5bceffeb553ed88b954af746221ffdb8",
+      "examples/05_observed_and_arena.py": "4c5ffd7b6e78e88a9f61bc7a23b41a205b22bfa8cf1ff5635e626b6636718691"
+    }
+  },
+  "results": [
+    {
+      "example": "01",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted"
+    },
+    {
+      "example": "02",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted"
+    },
+    {
+      "example": "03",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Per-example request budget exhausted"
+    },
+    {
+      "example": "04",
+      "status": "returned",
+      "requests": 8
+    },
+    {
+      "example": "05",
+      "status": "partial",
+      "requests": 8,
+      "reason": "Shared request budget exhausted or prior terminal failure"
+    }
+  ],
+  "dispatched": 40,
+  "status_note": "returned means workflow returned; it is not a semantic pass or calibrated quality verdict"
+}

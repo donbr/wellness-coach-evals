@@ -15,8 +15,10 @@ data/goldens.json ─► coach/ (LangGraph RAG) ─► LLMTestCase ─► eval_l
 
 ```bash
 uv sync
-cp .env.example .env   # add OPENAI_API_KEY
+cp .env.example .env   # uncomment ONE provider block (OpenAI, Gemini/Vertex AI, or OpenRouter :free)
 ```
+
+> **One `.env` for all examples:** Pick **one** provider block in `.env` — OpenAI, Google Gemini/Vertex AI, or OpenRouter `:free` — and run `examples/01..05` directly. DeepEval native env vars (like `USE_GEMINI_MODEL=YES` + `GEMINI_MODEL_NAME`) are also supported.
 
 ### Run in Order (Free → Full)
 
@@ -47,6 +49,15 @@ cp .env.example .env   # add OPENAI_API_KEY
 
 > Want to see real outputs before spending API credits? Read [examples/sample_report.md](examples/sample_report.md).
 
+## Optional: Budgeted Benchmarking Harness (Instructors / CI)
+
+For hard per-run request caps, pacing, and JSONL wire ledgers in `reports/raw/`,
+use [examples/providers](examples/providers/README.md) (`scripts/provider_examples.py --models config/models/<profile>.json`).
+This optional harness ignores `.env` model overrides and injects budgeted clients
+from `config/models/*.json` ([openrouter-free.json](config/models/openrouter-free.json)
+and [gemini-gcp.json](config/models/gemini-gcp.json) are both runnable across
+`judge`, `coach`, and `embedding`). See [config/README.md](config/README.md).
+
 ## Repository Layout
 
 | Directory | Purpose | Primary Libraries |
@@ -65,9 +76,10 @@ cp .env.example .env   # add OPENAI_API_KEY
 - [03 — Standalone Async vs. Jupyter (`nest_asyncio` & Python 3.14)](docs/03-async-and-python-314.md)
 - [04 — Tracing & RAG Fidelity (`CoachTrace` vs. `@observe`)](docs/04-tracing-and-rag-fidelity.md)
 - [05 — From Scripts to CI & Production](docs/05-from-script-to-ci.md)
+- [06 — Curriculum Task Mapping](docs/06-curriculum-mapping.md)
 
 ## Attribution & License
 
 - Released under the [MIT License](LICENSE).
-- Educational storyline (the Pocket Wellness Coach, red-flag clinical safety framing, and progressive evaluation flow) is inspired by the **AI Makerspace AI Engineering** curriculum.
+- **Special thanks & tip of the hat to [AI Makerspace](https://aimakerspace.io) and Dr. Dragos** — the Pocket Wellness Coach storyline, clinical safety framing, and progressive evaluation & error-analysis mental model in this repository are inspired by the AI Makerspace AI Engineering curriculum and Dr. Dragos's teaching on building rigorous, trustworthy evals.
 - Built with [DeepEval](https://github.com/confident-ai/deepeval), [LangGraph](https://github.com/langchain-ai/langgraph), and [Qdrant](https://github.com/qdrant/qdrant).
